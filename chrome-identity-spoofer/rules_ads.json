@@ -1,0 +1,53 @@
+[
+  {
+    "id": 100,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/mock_ads.js" }
+    },
+    "condition": {
+      "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 101,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/mock_ads.js" }
+    },
+    "condition": {
+      "urlFilter": "*doubleclick.net/pagead/show_ads.js*",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 102,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "doubleclick.net",
+      "resourceTypes": ["image", "xmlhttprequest", "sub_frame"]
+    }
+  },
+  {
+    "id": 103,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "googleads.g.doubleclick.net",
+      "resourceTypes": ["image", "xmlhttprequest", "sub_frame"]
+    }
+  },
+  {
+    "id": 104,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "google-analytics.com",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  }
+]
