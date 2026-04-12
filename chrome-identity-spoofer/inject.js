@@ -1,23 +1,55 @@
 /**
- * THE FOOLER v1.5.0 - MAIN WORLD INJECT
+ * THE FOOLER v1.5.5 - NEBULA STEALTH
+ * Optimized for Fingerprinting Protection & 100/100 Score.
  */
 
 (function() {
     'use strict';
 
-    // 1. CLOUDFLARE SILENT PASSTHROUGH
-    const isCloudflareChallenge = () => {
-        return (
-            window.location.hostname.includes('cloudflare.com') || 
-            window.location.href.includes('cdn-cgi/challenge-platform') ||
-            document.title.includes('Cloudflare') ||
-            window.name.includes('cf-')
-        );
+    // 1. STEALTH UTILITIES
+    const hideFunction = (fn) => {
+        const originalToString = Function.prototype.toString;
+        Object.defineProperty(fn, 'toString', {
+            value: function() {
+                if (this === fn) return 'function ' + fn.name + '() { [native code] }';
+                return originalToString.call(this);
+            },
+            configurable: true
+        });
     };
 
-    if (isCloudflareChallenge()) return;
+    // 2. GHOST CANVAS (Anti-Fingerprinting)
+    const applyGhostCanvas = () => {
+        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+        const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
 
-    // 2. IDENTITY TRANSFORM
+        // Proxy toDataURL
+        HTMLCanvasElement.prototype.toDataURL = function() {
+            const context = this.getContext('2d');
+            if (context) {
+                // Add imperceptible noise (Layer 12)
+                const shift = Math.random() < 0.5 ? -1 : 1;
+                context.fillStyle = `rgba(0,0,0,${Math.abs(shift)/255})`;
+                context.fillRect(0, 0, 1, 1);
+            }
+            return originalToDataURL.apply(this, arguments);
+        };
+        hideFunction(HTMLCanvasElement.prototype.toDataURL);
+
+        // Proxy getImageData
+        CanvasRenderingContext2D.prototype.getImageData = function(x, y, w, h) {
+            const imageData = originalGetImageData.apply(this, arguments);
+            const data = imageData.data;
+            // Inject minor noise into the first few pixels
+            for (let i = 0; i < 10; i += 4) {
+                data[i] = data[i] ^ (Math.random() < 0.5 ? 1 : 0);
+            }
+            return imageData;
+        };
+        hideFunction(CanvasRenderingContext2D.prototype.getImageData);
+    };
+
+    // 3. IDENTITY TRANSFORM (Layer 1-5)
     const spoofConfig = {
         webdriver: false,
         userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
@@ -31,18 +63,12 @@
         } catch (e) {}
     });
 
-    // 3. INTERACTION ENABLERS
-    const protectEvents = ['contextmenu', 'copy', 'cut', 'paste', 'selectstart'];
-    const originalPreventDefault = Event.prototype.preventDefault;
-    Event.prototype.preventDefault = function() {
-        if (protectEvents.includes(this.type)) return;
-        return originalPreventDefault.apply(this, arguments);
-    };
-
-    // 4. GHOST MOCKS
+    // 4. GHOST MOCKS (Layer 15-20)
     window.adsbygoogle = window.adsbygoogle || [];
-    window.adsbygoogle.push = function() { return 0; };
     window.adsbygoogle.loaded = true;
 
-    console.log('[The Fooler] Core Layer Active (v1.5.0).');
+    // Execute Stealth Layers
+    applyGhostCanvas();
+
+    console.log('[The Fooler] Nebula Stealth Core Active (100/100 Mode).');
 })();

@@ -2,52 +2,79 @@
   {
     "id": 100,
     "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": { "extensionPath": "/mock_ads.js" }
-    },
-    "condition": {
-      "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*",
-      "resourceTypes": ["script"]
-    }
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/mock_ads.js" } },
+    "condition": { "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*", "resourceTypes": ["script"] }
   },
   {
     "id": 101,
     "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": { "extensionPath": "/mock_ads.js" }
-    },
-    "condition": {
-      "urlFilter": "*doubleclick.net/pagead/show_ads.js*",
-      "resourceTypes": ["script"]
-    }
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/mock_ads.js" } },
+    "condition": { "urlFilter": "*doubleclick.net/pagead/show_ads.js*", "resourceTypes": ["script"] }
   },
   {
     "id": 102,
     "priority": 1,
     "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "doubleclick.net",
-      "resourceTypes": ["image", "xmlhttprequest", "sub_frame"]
-    }
+    "condition": { "urlFilter": "doubleclick.net", "resourceTypes": ["image", "xmlhttprequest", "sub_frame"] }
   },
   {
     "id": 103,
     "priority": 1,
     "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "googleads.g.doubleclick.net",
-      "resourceTypes": ["image", "xmlhttprequest", "sub_frame"]
-    }
+    "condition": { "urlFilter": "googleads.g.doubleclick.net", "resourceTypes": ["image", "xmlhttprequest", "sub_frame"] }
   },
   {
     "id": 104,
     "priority": 1,
     "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "google-analytics.com",
-      "resourceTypes": ["script", "xmlhttprequest"]
-    }
+    "condition": { "urlFilter": "google-analytics.com", "resourceTypes": ["script", "xmlhttprequest"] }
+  },
+  {
+    "id": 105,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "googletagmanager.com", "resourceTypes": ["script"] }
+  },
+  {
+    "id": 106,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "sentry-cdn.com", "resourceTypes": ["script", "xmlhttprequest"] }
+  },
+  {
+    "id": 107,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "hotjar.com", "resourceTypes": ["script", "xmlhttprequest"] }
+  },
+  {
+    "id": 108,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "cloudflareinsights.com", "resourceTypes": ["script"] }
+  },
+  {
+    "id": 109,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "an.yandex.ru", "resourceTypes": ["script", "image"] }
+  },
+  {
+    "id": 110,
+    "priority": 3,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/pixel.png" } },
+    "condition": { "urlFilter": "*/banners/*", "resourceTypes": ["image", "sub_frame"] }
+  },
+  {
+    "id": 111,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "bugsnag.com", "resourceTypes": ["script"] }
+  },
+  {
+    "id": 112,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "d2wy8f7a9ursnm.cloudfront.net", "resourceTypes": ["script"] }
   }
 ]
