@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Fooler v2.0.0</title>
+    <title>The Fooler v3.0.0</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
     <div class="container">
         <header>
             <div class="logo">
-                <span class="ghost">👻</span>
+                <span class="ghost">&#128123;</span>
                 <h1>THE FOOLER</h1>
             </div>
             <div id="status" class="status online">SYSTEM ONLINE</div>
@@ -19,6 +19,7 @@
         <nav class="tabs">
             <button class="tab-btn active" data-tab="identity">IDENTITY</button>
             <button class="tab-btn" data-tab="stats">ANALYTICS</button>
+            <button class="tab-btn" data-tab="focus">FOCUS</button>
             <button class="tab-btn" data-tab="caretaker">CARETAKER</button>
         </nav>
 
@@ -54,6 +55,16 @@
                     <option value="linux_firefox">Firefox (Ubuntu)</option>
                 </select>
             </div>
+            <div class="control-card">
+                <div class="control-info" style="color: #60a5fa;">
+                    <h3>Unblock Site (Global Trust)</h3>
+                    <p>Disable all stealth for this domain</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="trustToggle">
+                    <span class="slider" style="background-color: #1e3a8a;"></span>
+                </label>
+            </div>
         </main>
 
         <!-- STATS TAB -->
@@ -70,6 +81,36 @@
                 <div class="stat-card">
                     <span id="statTime" class="stat-value">0m</span>
                     <span class="stat-label">TIME SAVED</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button id="resetStats" style="padding: 8px 16px; border: 1px solid #334155; background: transparent; color: #94a3b8; border-radius: 6px; cursor: pointer; font-size: 11px;">Reset Stats</button>
+            </div>
+        </div>
+
+        <!-- FOCUS TAB -->
+        <div id="focus" class="tab-content">
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Focus Guardian</h3>
+                    <p>Blur distractions & limit time</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="focusToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="profile-section">
+                <label>Daily Limit: <span id="limitVal">15</span> mins</label>
+                <input type="range" id="limitSlider" min="5" max="120" step="5" value="15">
+            </div>
+            <div class="profile-section">
+                <label>Distraction List</label>
+                <div style="display: flex; gap: 5px; margin-bottom: 10px;">
+                    <input type="text" id="newDomain" placeholder="e.g. reddit.com" style="flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #333; background: #111; color: white;">
+                    <button id="addDomain" style="padding: 8px 15px; border-radius: 4px; border: none; background: #10b981; color: black; cursor: pointer;">Add</button>
+                </div>
+                <div id="distractionListUI" style="max-height: 150px; overflow-y: auto; background: #111; padding: 10px; border-radius: 5px;">
                 </div>
             </div>
         </div>
@@ -98,16 +139,6 @@
             </div>
             <div class="control-card">
                 <div class="control-info">
-                    <h3>Cookie Trust</h3>
-                    <p>Trust current site for cookies</p>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="trustToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            <div class="control-card">
-                <div class="control-info">
                     <h3>Academic Unlock</h3>
                     <p>Force Copy & Selection</p>
                 </div>
@@ -116,20 +147,10 @@
                     <span class="slider"></span>
                 </label>
             </div>
-            <div class="control-card">
-                <div class="control-info">
-                    <h3>Focus Guardian</h3>
-                    <p>Blur Distractions</p>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="focusToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
         </div>
 
         <footer>
-            THE FOOLER ELITE &bull; v2.0.0
+            THE FOOLER ELITE &bull; v3.0.0
         </footer>
     </div>
     <script src="popup.js"></script>

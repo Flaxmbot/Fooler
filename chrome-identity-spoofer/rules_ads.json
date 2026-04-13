@@ -1,9 +1,22 @@
 [
   {
+    "id": 99,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "extensionPath": "/blank.js" }
+    },
+    "condition": {
+      "urlFilter": "*live.demand.supply*",
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
     "id": 100,
     "priority": 1,
     "action": {
-      "type": "block"
+      "type": "redirect",
+      "redirect": { "extensionPath": "/blank.js" }
     },
     "condition": {
       "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*",
@@ -16,7 +29,8 @@
     "id": 101,
     "priority": 1,
     "action": {
-      "type": "block"
+      "type": "redirect",
+      "redirect": { "extensionPath": "/blank.js" }
     },
     "condition": {
       "urlFilter": "*doubleclick.net/pagead/show_ads.js*",
@@ -59,7 +73,8 @@
     "id": 104,
     "priority": 1,
     "action": {
-      "type": "block"
+      "type": "redirect",
+      "redirect": { "extensionPath": "/blank.js" }
     },
     "condition": {
       "urlFilter": "google-analytics.com",
@@ -73,7 +88,8 @@
     "id": 105,
     "priority": 1,
     "action": {
-      "type": "block"
+      "type": "redirect",
+      "redirect": { "extensionPath": "/blank.js" }
     },
     "condition": {
       "urlFilter": "googletagmanager.com",
@@ -1667,5 +1683,29 @@
     "priority": 10,
     "action": { "type": "block" },
     "condition": { "urlFilter": "||youtubei.googleapis.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 1000,
+    "priority": 20,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blank.js" } },
+    "condition": { "urlFilter": "*vhit.io*", "resourceTypes": ["script", "xmlhttprequest"] }
+  },
+  {
+    "id": 1001,
+    "priority": 20,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*onclickperformance.com*", "resourceTypes": ["script", "xmlhttprequest", "sub_frame"] }
+  },
+  {
+    "id": 1002,
+    "priority": 20,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blank.js" } },
+    "condition": { "urlFilter": "*cuty.io/js/first.js*", "resourceTypes": ["script"] }
+  },
+  {
+    "id": 1003,
+    "priority": 20,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*cuty.io/js/app.js*", "domainFilter": ["cuttlinks.com", "cuty.io"], "resourceTypes": ["script"] }
   }
 ]

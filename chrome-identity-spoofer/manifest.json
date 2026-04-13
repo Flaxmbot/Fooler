@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "The Fooler: Stealth Spoofer & Adblock",
-  "version": "2.0.0",
-  "description": "Ghost Mode v2: Hyper-Spoofing, Zero-Click Bypass, and Academic Unlock.",
+  "version": "3.0.0",
+  "description": "Elite Stealth Core v3.0.0: Advanced Anti-Detection, Universal Ghost Engine, and 100% Untraceable Identity.",
   "permissions": [
     "declarativeNetRequest",
     "declarativeNetRequestFeedback",
@@ -24,18 +24,6 @@
         "<all_urls>"
       ],
       "js": [
-        "inject.js"
-      ],
-      "run_at": "document_start",
-      "world": "MAIN",
-      "all_frames": true,
-      "match_about_blank": false
-    },
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
         "content.js"
       ],
       "run_at": "document_start",
@@ -47,7 +35,9 @@
   "web_accessible_resources": [
     {
       "resources": [
+        "inject.js",
         "mock_ads.js",
+        "blank.js",
         "pixel.png",
         "pixel.gif",
         "pixel.swf"
