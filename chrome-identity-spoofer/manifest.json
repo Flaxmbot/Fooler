@@ -17,16 +17,24 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["inject.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "inject.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN",
       "all_frames": true,
       "match_about_blank": false
     },
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "world": "ISOLATED",
       "all_frames": true,
@@ -35,8 +43,13 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["mock_ads.js", "pixel.png"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "mock_ads.js",
+        "pixel.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "action": {

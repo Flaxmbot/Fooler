@@ -3,7 +3,7 @@
  * Optimized for 100/100 Adblock Score & Persistent Caretaker.
  */
 
-(function() {
+(function () {
     'use strict';
 
     let settings = {
@@ -20,9 +20,10 @@
             '[class*="ad-box"]', '[id*="sponsored"]', '[class*="banner"]',
             '[id*="AdContainer"]', '.adsbygoogle', 'ins.adsbygoogle',
             'a[href*="/banners/"]', 'img[src*="/banners/"]',
+            'img[src*="pr_advertising_ads_banner"]', 'img[alt*="advertising"]',
             '.ym-native-ad', '#advmaker_banner', '[aria-label="Sponsored"]'
         ];
-        
+
         const style = document.createElement('style');
         style.id = 'fooler-cosmetic-shield';
         style.innerHTML = `
@@ -34,7 +35,7 @@
         const observer = new MutationObserver((mutations) => {
             mutations.forEach((mutation) => {
                 mutation.addedNodes.forEach((node) => {
-                    if (node.nodeType === 1) { 
+                    if (node.nodeType === 1) {
                         if (node.matches('ins.adsbygoogle, [class*="banner"], a[href*="/banners/"]')) {
                             node.remove();
                         }
@@ -52,12 +53,16 @@
         if (result.settings) {
             settings = { ...settings, ...result.settings };
         }
-        
+
         if (result.erased) result.erased.forEach(s => erasedSelectors.add(s));
 
         console.log(`[The Fooler] Quantum Heartbeat: Active Layers -> [Shield: ${settings.protectionEnabled}, Stealth: ${settings.socialStealth}, Bypass: ${settings.lazyMode}]`);
 
-        applyCosmeticShield(); 
+        applyCosmeticShield();
+        // Reapply on DOM ready for dynamic content
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyCosmeticShield);
+        }
         applyCaretakerLayers();
         applyErased();
     });
@@ -73,7 +78,7 @@
     const applySocialStealth = () => {
         const domain = window.location.hostname;
         let selectors = '';
-        
+
         // WhatsApp: Targeted using test-ids and structural containers
         if (domain.includes('whatsapp.com')) {
             selectors = '[data-testid="msg-container"], [data-testid="cell-frame-container"], ._amim, [aria-label*="Chat list"]';
@@ -91,7 +96,7 @@
                 [aria-label="Messages"] [role="link"]
             `;
         }
-        
+
         // LinkedIn
         if (domain.includes('linkedin.com')) {
             selectors = '.msg-s-event-listitem, .msg-overlay-list-bubble, .feed-shared-update-v2';
@@ -118,7 +123,7 @@
                         a.style.border = '2px dashed #38bdf8';
                         a.href = target;
                     }
-                } catch (e) {}
+                } catch (e) { }
             });
         };
         handleLinks();
@@ -138,7 +143,7 @@
 
     const applyErased = () => {
         erasedSelectors.forEach(s => {
-            try { document.querySelectorAll(s).forEach(el => el.style.display = 'none'); } catch (e) {}
+            try { document.querySelectorAll(s).forEach(el => el.style.display = 'none'); } catch (e) { }
         });
     };
 

@@ -2,79 +2,911 @@
   {
     "id": 100,
     "priority": 1,
-    "action": { "type": "redirect", "redirect": { "extensionPath": "/mock_ads.js" } },
-    "condition": { "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*googlesyndication.com/pagead/js/adsbygoogle.js*",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   },
   {
     "id": 101,
     "priority": 1,
-    "action": { "type": "redirect", "redirect": { "extensionPath": "/mock_ads.js" } },
-    "condition": { "urlFilter": "*doubleclick.net/pagead/show_ads.js*", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*doubleclick.net/pagead/show_ads.js*",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   },
   {
     "id": 102,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "doubleclick.net", "resourceTypes": ["image", "xmlhttprequest", "sub_frame"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "doubleclick.net",
+      "resourceTypes": [
+        "image",
+        "xmlhttprequest",
+        "sub_frame"
+      ]
+    }
   },
   {
     "id": 103,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "googleads.g.doubleclick.net", "resourceTypes": ["image", "xmlhttprequest", "sub_frame"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "googleads.g.doubleclick.net",
+      "resourceTypes": [
+        "image",
+        "xmlhttprequest",
+        "sub_frame"
+      ]
+    }
   },
   {
     "id": 104,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "google-analytics.com", "resourceTypes": ["script", "xmlhttprequest"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "google-analytics.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
   },
   {
     "id": 105,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "googletagmanager.com", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "googletagmanager.com",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   },
   {
     "id": 106,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "sentry-cdn.com", "resourceTypes": ["script", "xmlhttprequest"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sentry-cdn.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
   },
   {
     "id": 107,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "hotjar.com", "resourceTypes": ["script", "xmlhttprequest"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "hotjar.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
   },
   {
     "id": 108,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "cloudflareinsights.com", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "cloudflareinsights.com",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   },
   {
     "id": 109,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "an.yandex.ru", "resourceTypes": ["script", "image"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "an.yandex.ru",
+      "resourceTypes": [
+        "script",
+        "image"
+      ]
+    }
   },
   {
     "id": 110,
     "priority": 3,
-    "action": { "type": "redirect", "redirect": { "extensionPath": "/pixel.png" } },
-    "condition": { "urlFilter": "*/banners/*", "resourceTypes": ["image", "sub_frame"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*/banners/*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
   },
   {
     "id": 111,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "bugsnag.com", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "bugsnag.com",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   },
   {
     "id": 112,
     "priority": 1,
-    "action": { "type": "block" },
-    "condition": { "urlFilter": "d2wy8f7a9ursnm.cloudfront.net", "resourceTypes": ["script"] }
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "d2wy8f7a9ursnm.cloudfront.net",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 113,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "amazon-adsystem.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 114,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "outbrain.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 115,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "taboola.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 116,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "criteo.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 117,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "pubmatic.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 118,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "rubiconproject.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 119,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "casalemedia.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 120,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "openx.net",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 121,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "adnxs.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 122,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "media.net",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 123,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "smartadserver.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 124,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "3lift.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 125,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "inmobi.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 126,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "lijit.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 127,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "stackadapt.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 128,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "undertone.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 129,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "advertising.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 130,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "bidswitch.net",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 131,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "dotomi.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 132,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "agkn.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 133,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "tapad.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 134,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "2mdn.net",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 135,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "safeframe.googlesyndication.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 136,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "imasdk.googleapis.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 137,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "facebook.com/tr",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 138,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "adsystem.amazon.com",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 139,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*/ads/*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 140,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*/ad/*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 141,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*banner*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 142,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*ad-*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 143,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*advert*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 144,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*promo*",
+      "resourceTypes": [
+        "image",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 145,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "mixpanel.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 146,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "amplitude.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 147,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "segment.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 148,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "fullstory.com",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 149,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clarity.ms",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 150,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "mc.yandex.ru",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 151,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "mc.webvisor.org",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 152,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "yandex.ru/metrika",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 153,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*.swf",
+      "resourceTypes": [
+        "sub_frame",
+        "object"
+      ]
+    }
+  },
+  {
+    "id": 154,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*banner.gif*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 155,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*banner.jpg*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 156,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*banner.png*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 157,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*ad.gif*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 158,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*ad.jpg*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 159,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*ad.png*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 160,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*pr_advertising_ads_banner.gif*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 161,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*pr_advertising_ads_banner.png*",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 162,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*google-analytics.com/analytics.js*",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 163,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*sentry-cdn.com*",
+      "resourceTypes": [
+        "script"
+      ]
+    }
   }
 ]
