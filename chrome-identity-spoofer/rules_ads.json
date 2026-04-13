@@ -139,7 +139,7 @@
   },
   {
     "id": 110,
-    "priority": 3,
+    "priority": 5,
     "action": {
       "type": "block"
     },
@@ -147,21 +147,20 @@
       "urlFilter": "*/banners/*",
       "resourceTypes": [
         "image",
-        "sub_frame"
+        "sub_frame",
+        "xmlhttprequest",
+        "object",
+        "other"
       ]
     }
   },
   {
     "id": 111,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
+    "priority": 2,
+    "action": { "type": "block" },
     "condition": {
-      "urlFilter": "bugsnag.com",
-      "resourceTypes": [
-        "script"
-      ]
+      "urlFilter": "*bugsnag.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
     }
   },
   {
@@ -539,17 +538,11 @@
   },
   {
     "id": 137,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
+    "priority": 2,
+    "action": { "type": "block" },
     "condition": {
-      "urlFilter": "facebook.com/tr",
-      "resourceTypes": [
-        "script",
-        "image",
-        "xmlhttprequest"
-      ]
+      "urlFilter": "*facebook.com/tr*",
+      "resourceTypes": ["script", "image", "xmlhttprequest", "other"]
     }
   },
   {
@@ -723,46 +716,29 @@
   },
   {
     "id": 150,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
+    "priority": 2,
+    "action": { "type": "block" },
     "condition": {
-      "urlFilter": "mc.yandex.ru",
-      "resourceTypes": [
-        "script",
-        "image",
-        "xmlhttprequest"
-      ]
+      "urlFilter": "*mc.yandex.ru*",
+      "resourceTypes": ["script", "image", "xmlhttprequest", "other"]
     }
   },
   {
     "id": 151,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
+    "priority": 2,
+    "action": { "type": "block" },
     "condition": {
-      "urlFilter": "mc.webvisor.org",
-      "resourceTypes": [
-        "script",
-        "image",
-        "xmlhttprequest"
-      ]
+      "urlFilter": "*mc.webvisor.org*",
+      "resourceTypes": ["script", "image", "xmlhttprequest", "other"]
     }
   },
   {
     "id": 152,
-    "priority": 1,
-    "action": {
-      "type": "block"
-    },
+    "priority": 2,
+    "action": { "type": "block" },
     "condition": {
-      "urlFilter": "yandex.ru/metrika",
-      "resourceTypes": [
-        "script",
-        "xmlhttprequest"
-      ]
+      "urlFilter": "*yandex.ru/metrika*",
+      "resourceTypes": ["script", "xmlhttprequest", "other"]
     }
   },
   {
@@ -772,10 +748,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "*.swf",
+      "urlFilter": "*.swf*",
       "resourceTypes": [
         "sub_frame",
-        "object"
+        "object",
+        "xmlhttprequest",
+        "other"
       ]
     }
   },
@@ -859,27 +837,31 @@
   },
   {
     "id": 160,
-    "priority": 1,
+    "priority": 3,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "*pr_advertising_ads_banner.gif*",
       "resourceTypes": [
-        "image"
+        "image",
+        "xmlhttprequest",
+        "other"
       ]
     }
   },
   {
     "id": 161,
-    "priority": 1,
+    "priority": 3,
     "action": {
       "type": "block"
     },
     "condition": {
       "urlFilter": "*pr_advertising_ads_banner.png*",
       "resourceTypes": [
-        "image"
+        "image",
+        "xmlhttprequest",
+        "other"
       ]
     }
   },
@@ -908,5 +890,782 @@
         "script"
       ]
     }
+  },
+  {
+    "id": 164,
+    "priority": 5,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*pr_advertising_ads_banner*",
+      "resourceTypes": ["image", "script", "xmlhttprequest", "sub_frame", "object", "other"]
+    }
+  },
+  {
+    "id": 165,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*/banners/*",
+      "resourceTypes": ["image", "script", "xmlhttprequest", "sub_frame", "object", "other"]
+    }
+  },
+  {
+    "id": 166,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*/ads/*",
+      "resourceTypes": ["image", "script", "xmlhttprequest", "sub_frame", "object", "other"]
+    }
+  },
+  {
+    "id": 167,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*doubleclick.net*",
+      "resourceTypes": ["image", "script", "xmlhttprequest", "sub_frame", "object", "other"]
+    }
+  },
+  {
+    "id": 168,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*googlesyndication.com*",
+      "resourceTypes": ["image", "script", "xmlhttprequest", "sub_frame", "object", "other"]
+    }
+  },
+  {
+    "id": 300,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*analyticsengine.s3.amazonaws.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 301,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*analytics.s3.amazonaws.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 302,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*adtago.s3.amazonaws.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 303,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*advice-ads.s3.amazonaws.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 310,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*adcolony.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 320,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*facebook.com/tr*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 321,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*pixel.facebook.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 322,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*ads-api.twitter.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 323,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*ads.linkedin.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 324,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*ads.pinterest.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 325,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*events.reddit.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 326,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*tiktok.com/analytics*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 350,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*realmemobile.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 351,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*xiaomi.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 352,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*oppomobile.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 353,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*hicloud.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 354,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*samsungads.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 355,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*nmetrics.samsung.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 400,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*apple-cloudkit.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 401,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*iadsdk.apple.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 402,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*metrics.icloud.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 410,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*telemetry.microsoft.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 411,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*vortex.data.microsoft.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 450,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*luckyorange.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 451,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*luckyorange.net*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 452,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*mouseflow.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 453,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*freshmarketer.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 454,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*clarity.ms*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 500,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*appmetrica.yandex.ru*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 501,
+    "priority": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "*unityads.unity3d.com*",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "other"]
+    }
+  },
+  {
+    "id": 600,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||googleadservices.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 601,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||adservice.google.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 602,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.google.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 603,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||click.googleanalytics.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 604,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||app.getsentry.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 605,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||an.facebook.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 606,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||static.ads-twitter.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 607,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.pointdrive.linkedin.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 608,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||log.pinterest.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 609,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||trk.pinterest.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 610,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||events.redditmedia.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 620,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||yahoo.com/analytics^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 621,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*analytics.yahoo.com*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 622,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*ads.yahoo.com*", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 630,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||metrika.yandex.ru^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 631,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||adfox.yandex.ru^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 640,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*iot-logser.realme.com*", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 641,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*tracking.rus.miui.com*", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 642,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*smetrics.samsung.com*", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 643,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*metrics.mzstatic.com*", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 644,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*api-adservices.apple.com*", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 650,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||stats.wp.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 660,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||geo.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 661,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.query.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 662,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||udcm.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 663,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||log.fc.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 664,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||partnerads.ysm.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 665,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||gemini.yahoo.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 666,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||adtech.yahooinc.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 670,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||adfstat.yandex.ru^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 680,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||iot-eu-logser.realme.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 681,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||samsung-com.112.2o7.net^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 682,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics-api.samsunghealthcn.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 690,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||books-analytics-events.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 691,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||weather-analytics-events.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 692,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||notes-analytics-events.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 700,
+    "priority": 4,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*/pagead.js*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 701,
+    "priority": 4,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*/ads.js*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 702,
+    "priority": 4,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*/widget/ads.*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 800,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ads.google.com^", "resourceTypes": ["script", "xmlhttprequest", "image", "other"] }
+  },
+  {
+    "id": 801,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||media.fastclick.net^", "resourceTypes": ["script", "xmlhttprequest", "image", "other"] }
+  },
+  {
+    "id": 802,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*affiliationjs.s3.amazonaws.com*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 803,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "*advertising-api-eu.amazon.com*", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 804,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.facebook.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 805,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ads.facebook.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 806,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||advertising.twitter.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 807,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ads-dev.pinterest.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 808,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.pinterest.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 809,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||widgets.pinterest.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 810,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ads.reddit.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 811,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||d.reddit.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 812,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||rereddit.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 813,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||appmetrica.yandex.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 814,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||yandexadexchange.net^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 815,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||analytics.mobile.yandex.net^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 816,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||adsdk.yandex.ru^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 817,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||tracking.miui.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 818,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||tracking.intl.miui.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 819,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||tracking.india.miui.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 820,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||open.oneplus.net^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 821,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||business.samsungusa.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 822,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||securemetrics.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 823,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||supportmetrics.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 900,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||googlesyndication.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "object", "other"] }
+  },
+  {
+    "id": 901,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||doubleclick.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "object", "other"] }
+  },
+  {
+    "id": 902,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||app-measurement.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 903,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||applovin.com^", "resourceTypes": ["script", "xmlhttprequest", "image", "other"] }
+  },
+  {
+    "id": 904,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||instagram.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"], "excludedInitiatorDomains": ["instagram.com"] }
+  },
+  {
+    "id": 905,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||byteoversea.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 906,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||xp.apple.com^", "resourceTypes": ["xmlhttprequest", "other"] }
+  },
+  {
+    "id": 907,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||mads-eu.amazon.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 910,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||cookielaw.org^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 911,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||trustarc.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 912,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||impact.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 913,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||dynamicyield.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 914,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||jwpsrv.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] }
+  },
+  {
+    "id": 920,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtubei.googleapis.com^", "resourceTypes": ["xmlhttprequest", "other"] }
   }
 ]

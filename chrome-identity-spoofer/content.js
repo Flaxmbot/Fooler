@@ -21,13 +21,20 @@
             '[id*="AdContainer"]', '.adsbygoogle', 'ins.adsbygoogle',
             'a[href*="/banners/"]', 'img[src*="/banners/"]',
             'img[src*="pr_advertising_ads_banner"]', 'img[alt*="advertising"]',
-            '.ym-native-ad', '#advmaker_banner', '[aria-label="Sponsored"]'
+            '.ym-native-ad', '#advmaker_banner', '[aria-label="Sponsored"]',
+            'iframe[src*="doubleclick"]', 'iframe[src*="googleads"]',
+            '.trc_rbox_container', '.outbrain-column', '.Criteo-Ad',
+            '.ad-slot', '.ad-placement', '.ad-unit',
+            'object[type*="flash"]', 'embed[type*="flash"]', 'object[data*=".swf"]', 'embed[src*=".swf"]', '[class*="flash"]',
+            '.mf-mf-logo', '.mouseflow-player', '[id*="lucky-orange"]', '#lo-chat-container',
+            '.hj-fixed-container', '[class*="hotjar"]', '.fs-shim', '[id*="webtrekk"]',
+            '.yahoo-ad-container', '[class*="y-ad"]', '[id*="y-ad"]', '.metrika-informer'
         ];
 
         const style = document.createElement('style');
         style.id = 'fooler-cosmetic-shield';
         style.innerHTML = `
-            ${adSelectors.join(', ')} { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+            ${adSelectors.join(', ')} { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; height: 0 !important; width: 0 !important; }
         `;
         (document.head || document.documentElement).appendChild(style);
 
@@ -36,7 +43,8 @@
             mutations.forEach((mutation) => {
                 mutation.addedNodes.forEach((node) => {
                     if (node.nodeType === 1) {
-                        if (node.matches('ins.adsbygoogle, [class*="banner"], a[href*="/banners/"]')) {
+                        const selector = 'ins.adsbygoogle, [class*="banner"], a[href*="/banners/"], object[type*="flash"], embed[type*="flash"], object[data*=".swf"], embed[src*=".swf"]';
+                        if (node.matches(selector)) {
                             node.remove();
                         }
                     }
@@ -47,57 +55,137 @@
         observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
     };
 
-    // 2. INITIALIZE & LOAD (Safe Default Merge)
-    chrome.storage.local.get(['settings', 'erased'], (result) => {
-        // Deep merge stored settings with defaults to prevent 'undefined' features
+// 2. INITIALIZE & LOAD (Safe Default Merge)
+    chrome.storage.local.get(['settings', 'erased', 'stats'], (result) => {
         if (result.settings) {
             settings = { ...settings, ...result.settings };
         }
 
         if (result.erased) result.erased.forEach(s => erasedSelectors.add(s));
 
-        console.log(`[The Fooler] Quantum Heartbeat: Active Layers -> [Shield: ${settings.protectionEnabled}, Stealth: ${settings.socialStealth}, Bypass: ${settings.lazyMode}]`);
+        // Propagate Identity Config to MAIN world (Layer 1)
+        const activeProfile = settings.activeProfile || 'chrome_win';
+        window.dispatchEvent(new CustomEvent('TheFoolerConfig', { 
+            detail: { profile: activeProfile, cpu: 8, memory: 8 } 
+        }));
+
+        console.log(`[The Fooler] v2.0 Core Active.`);
 
         applyCosmeticShield();
-        // Reapply on DOM ready for dynamic content
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', applyCosmeticShield);
-        }
         applyCaretakerLayers();
         applyErased();
+        
+        if (settings.lazyMode) applyVideoPredator();
+        if (settings.copyUnlock) applyCopyUnlock();
     });
 
     const applyCaretakerLayers = () => {
         if (settings.socialStealth) applySocialStealth();
         if (settings.lazyMode) setupDirectBypass();
+        if (settings.focusGuardian) applyFocusGuardian();
+        
         document.addEventListener('click', handleEraser, true);
         document.addEventListener('keydown', handleShortcuts);
     };
 
-    // 3. SOCIAL STEALTH (Structural Targets)
+    // 3. PRODUCTIVITY: Focus Guardian (Blur Layer)
+    const applyFocusGuardian = () => {
+        const distractingSites = ['facebook.com', 'twitter.com', 'x.com', 'instagram.com', 'youtube.com', 'reddit.com', 'netflix.com'];
+        const domain = window.location.hostname;
+        
+        if (distractingSites.some(site => domain.includes(site))) {
+            chrome.storage.local.get(['sessionTime'], (res) => {
+                const timeUsed = res.sessionTime?.[domain] || 0;
+                const limit = settings.focusLimit || 15; // default 15 mins
+
+                if (timeUsed >= limit) {
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        html { filter: blur(15px) grayscale(1) !important; pointer-events: none !important; }
+                        body::after { 
+                            content: "FOCUS GUARDIAN ACTIVE: Time Limit Exceeded"; 
+                            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                            font: bold 24px sans-serif; color: white; background: rgba(0,0,0,0.8);
+                            padding: 20px; border-radius: 12px; z-index: 99999999; pointer-events: auto;
+                        }
+                    `;
+                    document.documentElement.appendChild(style);
+                }
+            });
+        }
+    };
+
+    // 4. ACADEMIC: Copy-Lock Breaker
+    const applyCopyUnlock = () => {
+        const unlock = (e) => {
+            e.stopImmediatePropagation();
+            return true;
+        };
+        document.addEventListener('contextmenu', unlock, true);
+        document.addEventListener('copy', unlock, true);
+        document.addEventListener('selectstart', unlock, true);
+        
+        const style = document.createElement('style');
+        style.innerHTML = `
+            * { -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; }
+        `;
+        document.documentElement.appendChild(style);
+    };
+
+    // 5. VIDEO PREDATOR: Destroy ad-blocker popups and video overlays
+    const applyVideoPredator = () => {
+        const predator = new MutationObserver(() => {
+            // Predator targets: Ad-block detections, floating bars, hidden skip buttons
+            const targets = document.querySelectorAll('[class*="AdBlock"], [id*="adblock"], .vjs-ads-label, .ytp-ad-overlay-container, [id*="timer"], [class*="countdown"]');
+            targets.forEach(t => {
+                // If it's a skip button hidden by a timer, force it visible!
+                if (t.tagName === 'BUTTON' || t.tagName === 'A') {
+                    t.style.display = 'block !important';
+                    t.style.visibility = 'visible !important';
+                    t.disabled = false;
+                } else {
+                    t.remove();
+                }
+            });
+
+            // Force Progress Bars
+            document.querySelectorAll('[class*="progress-bar"], [role="progressbar"], progress').forEach(p => {
+                p.style.width = '100% !important';
+                p.value = 100;
+                p.setAttribute('aria-valuenow', '100');
+            });
+        });
+        predator.observe(document.documentElement, { childList: true, subtree: true });
+    };
+
+    // 6. ARCHIVE.ORG BUTTON
+    chrome.runtime.onMessage.addListener((msg) => {
+        if (msg.action === 'showArchiveButton') {
+            const btn = document.createElement('div');
+            btn.innerHTML = `
+                <div style="position: fixed; bottom: 20px; right: 20px; z-index: 999999; 
+                            background: #0ea5e9; color: white; padding: 12px 20px; 
+                            border-radius: 8px; cursor: pointer; font-weight: bold;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2);">
+                    👻 View Cached version on Archive.org
+                </div>
+            `;
+            btn.onclick = () => window.open(`https://web.archive.org/web/*/${msg.url}`, '_blank');
+            document.body.appendChild(btn);
+        }
+    });
+
+    // 7. SOCIAL STEALTH (Structural Targets)
     const applySocialStealth = () => {
         const domain = window.location.hostname;
         let selectors = '';
 
-        // WhatsApp: Targeted using test-ids and structural containers
         if (domain.includes('whatsapp.com')) {
             selectors = '[data-testid="msg-container"], [data-testid="cell-frame-container"], ._amim, [aria-label*="Chat list"]';
         }
-
-        // Instagram: Targeted using ARIA labels and directionality
         if (domain.includes('instagram.com')) {
-            selectors = `
-                [role="main"] section div[dir="auto"], 
-                [aria-label="Direct message"], 
-                a[href*="/liked_by/"], 
-                section div > span > a[role="link"], 
-                header span > a[role="link"],
-                div[aria-label="Timeline"] [role="button"],
-                [aria-label="Messages"] [role="link"]
-            `;
+            selectors = '[role="main"] section div[dir="auto"], [aria-label="Direct message"], a[href*="/liked_by/"], section div > span > a[role="link"]';
         }
-
-        // LinkedIn
         if (domain.includes('linkedin.com')) {
             selectors = '.msg-s-event-listitem, .msg-overlay-list-bubble, .feed-shared-update-v2';
         }
@@ -112,7 +200,6 @@
         }
     };
 
-    // 4. DIRECT BYPASS
     const setupDirectBypass = () => {
         const handleLinks = () => {
             document.querySelectorAll('a[href*="?url="], a[href*="&link="], a[href*="redirect="]').forEach(a => {
@@ -159,5 +246,5 @@
             const markdown = `# ${document.title}\n\n${body.innerText.substring(0, 5000)}`;
             navigator.clipboard.writeText(markdown).then(() => alert('[The Fooler] Content copied to clipboard!'));
         }
-    }
+    };
 })();

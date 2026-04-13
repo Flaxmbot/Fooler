@@ -14,20 +14,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Load Settings
-    chrome.storage.local.get(['settings', 'stats'], (result) => {
+    chrome.storage.local.get(['settings', 'stats', 'whitelistedCookieDomains'], (result) => {
         const settings = result.settings || {};
         const stats = result.stats || { adsBlocked: 0, trackersBlocked: 0, bandwidthSavedMB: 0, timeSavedMinutes: 0 };
+        const whitelist = result.whitelistedCookieDomains || [];
 
         document.getElementById('spoofToggle').checked = settings.protectionEnabled !== false;
         document.getElementById('ghostToggle').checked = settings.ghostMode !== false;
         document.getElementById('stealthToggle').checked = settings.socialStealth !== false;
         document.getElementById('lazyToggle').checked = settings.lazyMode !== false;
+        document.getElementById('copyToggle').checked = settings.copyUnlock !== false;
+        document.getElementById('focusToggle').checked = settings.focusGuardian === true;
         document.getElementById('profileSelect').value = settings.activeProfile || 'chrome_win';
 
-        // Stats
-        document.getElementById('statAds').textContent = stats.adsBlocked + stats.trackersBlocked;
-        document.getElementById('statBandwidth').textContent = Math.floor(stats.bandwidthSavedMB) + 'MB';
-        document.getElementById('statTime').textContent = Math.floor(stats.timeSavedMinutes) + 'm';
+        // Get current tab domain and set trust toggle
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+            if (tabs[0] && tabs[0].url) {
+                try {
+                    const url = new URL(tabs[0].url);
+                    const domain = url.hostname;
+                    document.getElementById('trustToggle').checked = whitelist.includes(domain);
+                    
+                    document.getElementById('trustToggle').addEventListener('change', (e) => {
+                        const action = e.target.checked ? 'trustSite' : 'untrustSite';
+                        chrome.runtime.sendMessage({ action, domain });
+                    });
+                } catch (e) {
+                    document.getElementById('trustToggle').disabled = true;
+                }
+            }
+        });
+
+        // Stats Display Fix
+        const updateStatsUI = (s) => {
+            document.getElementById('statAds').textContent = (s.adsBlocked || 0) + (s.trackersBlocked || 0);
+            document.getElementById('statBandwidth').textContent = Math.floor(s.bandwidthSavedMB || 0) + 'MB';
+            document.getElementById('statTime').textContent = Math.floor(s.timeSavedMinutes || 0) + 'm';
+        };
+        updateStatsUI(stats);
     });
 
     // Save Settings
@@ -37,6 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ghostMode: document.getElementById('ghostToggle').checked,
             socialStealth: document.getElementById('stealthToggle').checked,
             lazyMode: document.getElementById('lazyToggle').checked,
+            copyUnlock: document.getElementById('copyToggle').checked,
+            focusGuardian: document.getElementById('focusToggle').checked,
             activeProfile: document.getElementById('profileSelect').value
         };
         chrome.storage.local.set({ settings });
@@ -49,10 +75,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Real-time stat sync
     chrome.storage.onChanged.addListener((changes) => {
         if (changes.stats) {
-            const stats = changes.stats.newValue;
-            document.getElementById('statAds').textContent = stats.adsBlocked + stats.trackersBlocked;
-            document.getElementById('statBandwidth').textContent = Math.floor(stats.bandwidthSavedMB) + 'MB';
-            document.getElementById('statTime').textContent = Math.floor(stats.timeSavedMinutes) + 'm';
+            const s = changes.stats.newValue;
+            document.getElementById('statAds').textContent = (s.adsBlocked || 0) + (s.trackersBlocked || 0);
+            document.getElementById('statBandwidth').textContent = Math.floor(s.bandwidthSavedMB || 0) + 'MB';
+            document.getElementById('statTime').textContent = Math.floor(s.timeSavedMinutes || 0) + 'm';
         }
     });
 });

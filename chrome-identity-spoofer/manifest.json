@@ -1,13 +1,16 @@
 {
   "manifest_version": 3,
   "name": "The Fooler: Stealth Spoofer & Adblock",
-  "version": "1.5.4",
-  "description": "Ghost Mode enabled: Advanced identity spoofing and anti-detection adblocking.",
+  "version": "2.0.0",
+  "description": "Ghost Mode v2: Hyper-Spoofing, Zero-Click Bypass, and Academic Unlock.",
   "permissions": [
     "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
     "storage",
     "tabs",
-    "scripting"
+    "scripting",
+    "webRequest",
+    "notifications"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -45,7 +48,9 @@
     {
       "resources": [
         "mock_ads.js",
-        "pixel.png"
+        "pixel.png",
+        "pixel.gif",
+        "pixel.swf"
       ],
       "matches": [
         "<all_urls>"

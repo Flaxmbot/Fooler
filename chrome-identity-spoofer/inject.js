@@ -18,57 +18,87 @@
         });
     };
 
-    // 2. GHOST CANVAS (Anti-Fingerprinting)
-    const applyGhostCanvas = () => {
-        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
-        const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
-
-        // Proxy toDataURL
-        HTMLCanvasElement.prototype.toDataURL = function() {
-            const context = this.getContext('2d');
-            if (context) {
-                // Add imperceptible noise (Layer 12)
-                const shift = Math.random() < 0.5 ? -1 : 1;
-                context.fillStyle = `rgba(0,0,0,${Math.abs(shift)/255})`;
-                context.fillRect(0, 0, 1, 1);
-            }
-            return originalToDataURL.apply(this, arguments);
+    // 2. HYPER-SPOOF HARDWARE MASKING
+    const applyHardwareMasking = (config) => {
+        const props = {
+            hardwareConcurrency: config.cpu || 8,
+            deviceMemory: config.memory || 8,
+            webdriver: false,
+            languages: ['en-US', 'en'],
         };
-        hideFunction(HTMLCanvasElement.prototype.toDataURL);
 
-        // Proxy getImageData
+        Object.entries(props).forEach(([prop, value]) => {
+            try {
+                Object.defineProperty(navigator, prop, { get: () => value, configurable: true });
+            } catch (e) {}
+        });
+
+        // Hide Automation Signatures
+        delete navigator.__proto__.webdriver;
+        
+        // Patch Chrome properties
+        if (!window.chrome) {
+            window.chrome = { runtime: {}, loadTimes: Date.now, csi: () => {}, app: {} };
+        }
+    };
+
+    // 3. GHOST CANVAS & WEBGL (Anti-Fingerprinting)
+    const applyGraphicsStealth = () => {
+        // Canvas Protection
+        const originalGetImageData = CanvasRenderingContext2D.prototype.getImageData;
         CanvasRenderingContext2D.prototype.getImageData = function(x, y, w, h) {
             const imageData = originalGetImageData.apply(this, arguments);
             const data = imageData.data;
-            // Inject minor noise into the first few pixels
-            for (let i = 0; i < 10; i += 4) {
-                data[i] = data[i] ^ (Math.random() < 0.5 ? 1 : 0);
+            // Inject periodic noise (Harder to detect than random)
+            for (let i = 0; i < data.length; i += 1024) {
+                data[i] = data[i] ^ 1;
             }
             return imageData;
         };
         hideFunction(CanvasRenderingContext2D.prototype.getImageData);
+
+        // WebGL Protection
+        const originalGetParameter = WebGLRenderingContext.prototype.getParameter;
+        WebGLRenderingContext.prototype.getParameter = function(parameter) {
+            // Mask Renderer Strings
+            if (parameter === 37445) return 'Google Inc. (Apple)'; // UNMASKED_VENDOR_WEBGL
+            if (parameter === 37446) return 'ANGLE (Apple, Apple M3, OpenGL 4.1 Metal - 88.1)'; // UNMASKED_RENDERER_WEBGL
+            return originalGetParameter.apply(this, arguments);
+        };
+        hideFunction(WebGLRenderingContext.prototype.getParameter);
     };
 
-    // 3. IDENTITY TRANSFORM (Layer 1-5)
-    const spoofConfig = {
-        webdriver: false,
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
-        vendor: 'Google Inc.',
-        platform: 'Win32'
+    // 4. TIMER ACCELERATION (Warp Speed)
+    const applyTimerLogic = () => {
+        const originalSetInterval = window.setInterval;
+        const originalSetTimeout = window.setTimeout;
+
+        const warpDelay = (delay) => {
+            // If delay > 1.5s, it's likely a "Wait" timer. Speed it up x100.
+            if (delay > 1500) return 10;
+            return delay;
+        };
+
+        window.setInterval = function(fn, delay) {
+            return originalSetInterval.call(window, fn, warpDelay(delay));
+        };
+        window.setTimeout = function(fn, delay) {
+            return originalSetTimeout.call(window, fn, warpDelay(delay));
+        };
+        
+        hideFunction(window.setInterval);
+        hideFunction(window.setTimeout);
     };
 
-    Object.entries(spoofConfig).forEach(([prop, value]) => {
-        try {
-            Object.defineProperty(navigator, prop, { get: () => value, configurable: true });
-        } catch (e) {}
+    // Listener for Dynamic Config
+    window.addEventListener('TheFoolerConfig', (e) => {
+        const config = e.detail;
+        applyHardwareMasking(config);
     });
 
-    // 4. GHOST MOCKS (Layer 15-20)
-    window.adsbygoogle = window.adsbygoogle || [];
-    window.adsbygoogle.loaded = true;
+    // Execute Initial Layers
+    applyGraphicsStealth();
+    applyTimerLogic();
 
-    // Execute Stealth Layers
-    applyGhostCanvas();
-
-    console.log('[The Fooler] Nebula Stealth Core Active (100/100 Mode).');
+    console.log('[The Fooler] Hyper-Spoof Activated.');
 })();

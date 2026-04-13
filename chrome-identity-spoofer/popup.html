@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Fooler v1.5.0</title>
+    <title>The Fooler v2.0.0</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -48,8 +48,10 @@
                 <label>Active Identity Profile</label>
                 <select id="profileSelect">
                     <option value="chrome_win">Chrome (Windows 11)</option>
-                    <option value="safari_mac">Safari (macOS Sonoma)</option>
-                    <option value="firefox_linux">Firefox (Linux Desktop)</option>
+                    <option value="macos_chrome">Chrome (macOS M3)</option>
+                    <option value="android_pixel">Pixel 7 (Android 14)</option>
+                    <option value="ios_iphone">iPhone 15 (iOS 17)</option>
+                    <option value="linux_firefox">Firefox (Ubuntu)</option>
                 </select>
             </div>
         </main>
@@ -94,10 +96,40 @@
                     <span class="slider"></span>
                 </label>
             </div>
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Cookie Trust</h3>
+                    <p>Trust current site for cookies</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="trustToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Academic Unlock</h3>
+                    <p>Force Copy & Selection</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="copyToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="control-card">
+                <div class="control-info">
+                    <h3>Focus Guardian</h3>
+                    <p>Blur Distractions</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="focusToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
         </div>
 
         <footer>
-            THE FOOLER ELITE &bull; v1.5.0
+            THE FOOLER ELITE &bull; v2.0.0
         </footer>
     </div>
     <script src="popup.js"></script>

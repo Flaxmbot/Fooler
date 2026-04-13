@@ -42,15 +42,38 @@
     window.bugsnag = window.bugsnag || function () { return mockBugsnag; };
     window.Bugsnag = window.Bugsnag || mockBugsnag;
 
-    // 6. FullStory
+    // 6. FullStory & Session Recording Mocks
     window.FS = window.FS || function () { };
     window.FS.identify = function () { };
     window.FS.getCurrentSessionURL = function () { return ''; };
 
-    // 7. Google Tag Manager & Global Analytics
+    // 7. LuckyOrange
+    window.luckyorange = window.luckyorange || {};
+    window.__lo_site_id = window.__lo_site_id || '00000';
+    window.LO = window.LO || { identify: function() {}, track: function() {} };
+
+    // 8. FreshMarketer
+    window.freshmarketer = window.freshmarketer || {
+        track: function() {},
+        identify: function() {}
+    };
+
+    // 9. MouseFlow
+    window.mouseflow = window.mouseflow || {
+        stop: function() {},
+        start: function() {}
+    };
+
+    // 10. Google Tag Manager & Global Analytics (Master)
     window.dataLayer = window.dataLayer || [];
     window.ga = window.ga || function () { };
     window.gtag = window.gtag || function () { };
+    window._gaq = window._gaq || [];
+    window.GoogleAnalyticsObject = 'ga';
 
-    console.log('[The Fooler] Quantum Shield Mocks Active (100/100).');
+    // 11. Yahoo & Yandex Trackers
+    window.YAB = window.YAB || { track: function() {} };
+    window.yaCounter = window.yaCounter || { hit: function() {} };
+
+    console.log('[The Fooler] Ghost Mode: 133/133 Blockade Active.');
 })();
